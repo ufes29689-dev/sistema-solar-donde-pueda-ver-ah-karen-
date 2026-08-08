@@ -5,105 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Para Karen - Un Universo de Detalles</title>
     <style>
-        body {
-            margin: 0;
-            overflow: hidden;
-            background-color: #020208;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #fff;
-        }
-        canvas {
-            display: block;
-        }
-        #mensaje-karen {
-            position: absolute;
-            top: 20px;
-            width: 100%;
-            text-align: center;
-            font-size: 24px;
-            color: #ffcc00;
-            text-shadow: 0 0 15px #ff6600;
-            pointer-events: none;
-            letter-spacing: 2px;
-            z-index: 10;
-        }
-        #info-panel {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(15, 15, 35, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 15px 25px;
-            border-radius: 12px;
-            backdrop-filter: blur(10px);
-            text-align: center;
-            pointer-events: none;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            max-width: 400px;
-            width: 90%;
-        }
-        #info-panel h2 {
-            margin: 0 0 5px 0;
-            font-size: 20px;
-            color: #ffcc00;
-            letter-spacing: 1px;
-        }
-        #info-panel p {
-            margin: 0;
-            font-size: 13px;
-            color: #ccc;
-            line-height: 1.4;
-        }
-        .instruction {
-            position: absolute;
-            top: 60px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0, 0, 0, 0.5);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 12px;
-            letter-spacing: 1px;
-            border: 1px solid rgba(255,255,255,0.1);
-            pointer-events: none;
-            z-index: 10;
-        }
+        body { margin: 0; overflow: hidden; background-color: #020208; font-family: sans-serif; color: #fff; }
+        canvas { display: block; }
+        #mensaje-karen { position: absolute; top: 20px; width: 100%; text-align: center; font-size: 24px; color: #ffcc00; text-shadow: 0 0 15px #ff6600; z-index: 10; }
+        #info-panel { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(15, 15, 35, 0.85); border: 1px solid rgba(255,255,255,0.2); padding: 15px 25px; border-radius: 12px; text-align: center; max-width: 400px; width: 90%; }
+        #info-panel h2 { margin: 0 0 5px 0; font-size: 20px; color: #ffcc00; }
+        #info-panel p { margin: 0; font-size: 13px; color: #ccc; }
     </style>
 </head>
 <body>
-
     <div id="mensaje-karen">Un Universo para Karen ✨</div>
-    <div class="instruction">Haz clic en cualquier planeta para ver su mensaje</div>
     <canvas id="solarSystem"></canvas>
-
     <div id="info-panel">
         <h2 id="planet-name">El Sol</h2>
         <p id="planet-desc">El centro de este universo, brillando con fuerza.</p>
     </div>
-
     <script>
-        const canvas = document.getElementById('solarSystem');
-        const ctx = canvas.getContext('2d');
-
-        function resize() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resize);
+        const canvas = document.getElementById("solarSystem");
+        const ctx = canvas.getContext("2d");
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener("resize", resize);
         resize();
-
         const stars = [];
-        for (let i = 0; i < 400; i++) {
-            stars.push({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                radius: Math.random() * 1.5,
-                alpha: Math.random(),
-                speed: Math.random() * 0.05 + 0.01
-            });
+        for (let i = 0; i < 300; i++) {
+            stars.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, radius: Math.random() * 1.5, alpha: Math.random(), speed: 0.02 });
         }
-
         const planets = [
             { name: "Mercurio", radius: 4, distance: 70, speed: 0.04, color: "#a8a8a8", desc: "La cercanía que hace latir todo.", angle: Math.random() * Math.PI * 2 },
             { name: "Venus", radius: 8, distance: 110, speed: 0.015, color: "#e3bb76", desc: "El brillo que destaca y ilumina cualquier día.", angle: Math.random() * Math.PI * 2 },
@@ -114,99 +40,54 @@
             { name: "Urano", radius: 12, distance: 450, speed: 0.0012, color: "#77ddff", desc: "La calma y la paz de un cielo infinito.", angle: Math.random() * Math.PI * 2 },
             { name: "Neptuno", radius: 11, distance: 520, speed: 0.001, color: "#3333cc", desc: "Un misterio hermoso por seguir descubriendo.", angle: Math.random() * Math.PI * 2 }
         ];
-
-        window.addEventListener('click', (e) => {
-            const centerX = canvas.width / 2;
-            const centerY = canvas.height / 2;
-
-            const sunDist = Math.hypot(e.clientX - centerX, e.clientY - centerY);
-            if (sunDist < 30) {
-                document.getElementById('planet-name').innerText = "El Sol";
-                document.getElementById('planet-desc').innerText = "El centro de este universo, brillando con fuerza.";
+        window.addEventListener("click", (e) => {
+            const cx = canvas.width / 2, cy = canvas.height / 2;
+            if (Math.hypot(e.clientX - cx, e.clientY - cy) < 30) {
+                document.getElementById("planet-name").innerText = "El Sol";
+                document.getElementById("planet-desc").innerText = "El centro de este universo, brillando con fuerza.";
                 return;
             }
-
-            planets.forEach(planet => {
-                const x = centerX + Math.cos(planet.angle) * planet.distance;
-                const y = centerY + Math.sin(planet.angle) * planet.distance;
-                const dist = Math.hypot(e.clientX - x, e.clientY - y);
-                if (dist < planet.radius + 10) {
-                    document.getElementById('planet-name').innerText = planet.name;
-                    document.getElementById('planet-desc').innerText = planet.desc;
+            planets.forEach(p => {
+                const x = cx + Math.cos(p.angle) * p.distance;
+                const y = cy + Math.sin(p.angle) * p.distance;
+                if (Math.hypot(e.clientX - x, e.clientY - y) < p.radius + 10) {
+                    document.getElementById("planet-name").innerText = p.name;
+                    document.getElementById("planet-desc").innerText = p.desc;
                 }
             });
         });
-
         function animate() {
             ctx.fillStyle = "rgba(2, 2, 8, 0.3)";
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            const centerX = canvas.width / 2;
-            const centerY = canvas.height / 2;
-
-            stars.forEach(star => {
-                star.alpha += star.speed;
-                if (star.alpha > 1 || star.alpha < 0) star.speed *= -1;
-                ctx.fillStyle = `rgba(255, 255, 255, ${Math.abs(star.alpha)})`;
-                ctx.beginPath();
-                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-                ctx.fill();
+            const cx = canvas.width / 2, cy = canvas.height / 2;
+            stars.forEach(s => {
+                s.alpha += s.speed;
+                if (s.alpha > 1 || s.alpha < 0) s.speed *= -1;
+                ctx.fillStyle = `rgba(255, 255, 255, ${Math.abs(s.alpha)})`;
+                ctx.beginPath(); ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2); ctx.fill();
             });
-
             ctx.strokeStyle = "rgba(255, 255, 255, 0.07)";
-            ctx.lineWidth = 1;
-            planets.forEach(planet => {
-                ctx.beginPath();
-                ctx.arc(centerX, centerY, planet.distance, 0, Math.PI * 2);
-                ctx.stroke();
+            planets.forEach(p => {
+                ctx.beginPath(); ctx.arc(cx, cy, p.distance, 0, Math.PI * 2); ctx.stroke();
             });
-
-            const sunGradient = ctx.createRadialGradient(centerX, centerY, 5, centerX, centerY, 40);
-            sunGradient.addColorStop(0, "#fff5cc");
-            sunGradient.addColorStop(0.4, "#ff9900");
-            sunGradient.addColorStop(1, "rgba(255, 51, 0, 0)");
-
-            ctx.fillStyle = sunGradient;
-            ctx.beginPath();
-            ctx.arc(centerX, centerY, 45, 0, Math.PI * 2);
-            ctx.fill();
-
             ctx.fillStyle = "#ffcc00";
-            ctx.beginPath();
-            ctx.arc(centerX, centerY, 22, 0, Math.PI * 2);
-            ctx.fill();
-
-            planets.forEach(planet => {
-                planet.angle += planet.speed;
-
-                const x = centerX + Math.cos(planet.angle) * planet.distance;
-                const y = centerY + Math.sin(planet.angle) * planet.distance;
-
-                if (planet.hasRings) {
-                    ctx.strokeStyle = "rgba(244, 226, 187, 0.5)";
-                    ctx.lineWidth = 3;
-                    ctx.beginPath();
-                    ctx.arc(x, y, planet.radius + 6, 0, Math.PI * 2);
-                    ctx.stroke();
+            ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI * 2); ctx.fill();
+            planets.force = true;
+            planets.forEach(p => {
+                p.angle += p.speed;
+                const x = cx + Math.cos(p.angle) * p.distance;
+                const y = cy + Math.sin(p.angle) * p.distance;
+                if (p.hasRings) {
+                    ctx.strokeStyle = "rgba(244, 226, 187, 0.5)"; ctx.lineWidth = 3;
+                    ctx.beginPath(); ctx.arc(x, y, p.radius + 6, 0, Math.PI * 2); ctx.stroke();
                 }
-
-                ctx.shadowBlur = 10;
-                ctx.shadowColor = planet.color;
-                ctx.fillStyle = planet.color;
-                ctx.beginPath();
-                ctx.arc(x, y, planet.radius, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.shadowBlur = 0;
-
-                ctx.fillStyle = "rgba(255,255,255,0.6)";
-                ctx.font = "10px sans-serif";
-                ctx.textAlign = "center";
-                ctx.fillText(planet.name, x, y + planet.radius + 12);
+                ctx.fillStyle = p.color;
+                ctx.beginPath(); ctx.arc(x, y, p.radius, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = "rgba(255,255,255,0.6)"; ctx.font = "10px sans-serif"; ctx.textAlign = "center";
+                ctx.fillText(p.name, x, y + p.radius + 12);
             });
-
             requestAnimationFrame(animate);
         }
-
         animate();
     </script>
 </body>
